@@ -60,7 +60,7 @@ def _prepare_voice(text: str) -> str:
         return text
 
 
-async def fish_tts(text: str) -> bytes:
+async def fish_tts(text: str, reference_id: str | None = None) -> bytes:
     if not FISH_API_KEY:
         raise RuntimeError("未配置 FISH_AUDIO_API_KEY")
     timeout = aiohttp.ClientTimeout(total=180)
@@ -71,7 +71,7 @@ async def fish_tts(text: str) -> bytes:
     }
     payload = {
         "text": _prepare_voice(text),
-        "reference_id": FISH_REFERENCE_ID,
+        "reference_id": reference_id or FISH_REFERENCE_ID,
         "format": "wav",
     }
     async with aiohttp.ClientSession() as session:
